@@ -17,17 +17,19 @@ export type FileLoader = (form: ManifestForm) => Promise<ArrayBuffer>;
 
 /** SHA-256 of the bytes, first 16 hex characters. scripts/lib/forms.mjs uses the same rule at build time. */
 export async function hashBytes(data: ArrayBuffer | ArrayBufferView | string): Promise<string> {
-  let bytes: Uint8Array;
+  let raw: Uint8Array;
 
   if (typeof data === 'string') {
-    bytes = new TextEncoder().encode(data);
-  } else if (data instanceof Uint8Array) {
-    bytes = new Uint8Array(data);
+    raw = new TextEncoder().encode(data);
   } else if (ArrayBuffer.isView(data)) {
-    bytes = new Uint8Array(data.buffer, data.byteOffset, data.byteLength);
+    raw = new Uint8Array(data.buffer, data.byteOffset, data.byteLength);
   } else {
-    bytes = new Uint8Array(data);
+    raw = new Uint8Array(data);
   }
+
+  const freshBuffer = new ArrayBuffer(raw.byteLength);
+  const bytes = new Uint8Array(freshBuffer);
+  bytes.set(raw);
 
   const digest = await crypto.subtle.digest('SHA-256', bytes);
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
