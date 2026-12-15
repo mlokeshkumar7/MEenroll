@@ -16,10 +16,21 @@ export interface Manifest { schema: 1; forms: ManifestForm[] }
 export type FileLoader = (form: ManifestForm) => Promise<ArrayBuffer>;
 
 /** SHA-256 of the bytes, first 16 hex characters. scripts/lib/forms.mjs uses the same rule at build time. */
-export async function hashBytes(data: ArrayBuffer | Uint8Array | string): Promise<string> {
-  const bytes = typeof data === 'string' ? new TextEncoder().encode(data) : data instanceof Uint8Array ? data : new Uint8Array(data);
-  const digest = await crypto.subtle.digest('SHA-256', bytes.slice().buffer as ArrayBuffer);
-  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 16);
+export async function hashBytes(data: ArrayBuffer | ArrayBufferView | string): Promise<string> {
+  let bytes: Uint8Array;
+
+  if (typeof data === 'string') {
+    bytes = new TextEncoder().encode(data);
+  } else if (data instanceof Uint8Array) {
+    bytes = new Uint8Array(data);
+  } else if (ArrayBuffer.isView(data)) {
+    bytes = new Uint8Array(data.buffer, data.byteOffset, data.byteLength);
+  } else {
+    bytes = new Uint8Array(data);
+  }
+
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
 export function parseManifest(raw: unknown): Manifest {
