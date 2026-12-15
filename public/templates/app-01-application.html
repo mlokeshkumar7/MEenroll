@@ -1,0 +1,39 @@
+<style>
+.doc{font-family:Georgia,'Times New Roman',serif;font-size:12pt;line-height:1.45;color:#000}
+.doc h1{font-size:15pt;text-align:center;text-transform:uppercase;margin:0 0 4mm;letter-spacing:.3px}
+.doc h2{font-size:12pt;margin:5mm 0 2mm}
+.doc .center{text-align:center}.doc .right{text-align:right}
+.doc table{width:100%;border-collapse:collapse;margin:2mm 0}
+.doc td,.doc th{border:1px solid #000;padding:2mm 2.5mm;vertical-align:top;text-align:left}
+.doc th{background:#f0f0f0;width:38%}
+.doc .sig{margin-top:18mm;display:flex;justify-content:space-between}
+.doc .sig div{width:46%}.doc .line{border-top:1px solid #000;margin-top:14mm;padding-top:1mm}
+.doc .meta{display:flex;justify-content:space-between;margin-bottom:4mm}
+.doc ol li{margin-bottom:2mm;text-align:justify}
+</style>
+<div class="doc">
+<div class="meta"><span>Ref: {{ref_number}}</span><span>Date: {{document_date}}</span></div>
+<h1>Application for Entering into an Agreement with Department of Posts</h1>
+<p class="center"><b>International EMS / ITPS / Foreign Parcel</b></p>
+<p>To,<br>The Superintendent,<br>Foreign Post, {{place}}.</p>
+<p>Sir / Madam,<br>I would like to avail the following services of the Department of Posts and to be registered as a Contractual Customer:</p>
+<table>
+<tr><th>Name of the service</th><td>{{services}}</td></tr>
+<tr><th>Category</th><td>{{commercial_type}}</td></tr>
+<tr><th>National account facility required</th><td>{{national_account}}</td></tr>
+<tr><th>Booking locations / nodal office</th><td>{{booking_locations}}</td></tr>
+<tr><th>Mode of payment</th><td>{{payment_mode}}</td></tr>
+<tr><th>Central / State Govt / Bank / PSU</th><td>{{is_govt_entity}}</td></tr>
+<tr><th>Nature of firm</th><td>{{constitution}}</td></tr>
+<tr><th>PAN / CIN</th><td>{{pan}} {{cin}}</td></tr>
+<tr><th>GST No. / IEC</th><td>{{gstin}} / {{iec}}</td></tr>
+<tr><th>Registered office</th><td>{{legal_name}}<br>{{registered_address}}</td></tr>
+<tr><th>Address where articles will be generated</th><td>{{business_address}}</td></tr>
+<tr><th>Address for correspondence</th><td>{{correspondence_address}}</td></tr>
+<tr><th>Contact details</th><td>{{contact_name}}<br>Ph: {{mobile}} &nbsp; Email: {{email}}</td></tr>
+<tr><th>Approx. articles / month &amp; postage payable</th><td>{{monthly_articles}} articles &nbsp;/&nbsp; Rs. {{expected_monthly_postage}}</td></tr>
+</table>
+<div class="sig"><div>Date: {{document_date}}<br>Place: {{place}}</div><div class="right"><div class="line">Authorised Signatory<br>{{signatory_name}}, {{signatory_designation}}</div></div></div>
+<h2>For Office Use</h2>
+<table><tr><td style="height:28mm">Verified with supporting documents by: {{me_name}}, {{me_designation}}, {{office_name}}<br><br>Signature of Designated Authority</td><td>Approved / Rejected<br><br><br>Signature of Approving Authority</td></tr></table>
+</div>

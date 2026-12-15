@@ -1,0 +1,27 @@
+<style>
+.doc{font-family:Georgia,'Times New Roman',serif;font-size:12pt;line-height:1.45;color:#000}
+.doc h1{font-size:15pt;text-align:center;text-transform:uppercase;margin:0 0 4mm;letter-spacing:.3px}
+.doc h2{font-size:12pt;margin:5mm 0 2mm}
+.doc .center{text-align:center}.doc .right{text-align:right}
+.doc table{width:100%;border-collapse:collapse;margin:2mm 0}
+.doc td,.doc th{border:1px solid #000;padding:2mm 2.5mm;vertical-align:top;text-align:left}
+.doc th{background:#f0f0f0;width:38%}
+.doc .sig{margin-top:18mm;display:flex;justify-content:space-between}
+.doc .sig div{width:46%}.doc .line{border-top:1px solid #000;margin-top:14mm;padding-top:1mm}
+.doc .meta{display:flex;justify-content:space-between;margin-bottom:4mm}
+.doc ol li{margin-bottom:2mm;text-align:justify}
+</style>
+<div class="doc">
+<div class="meta"><span>Ref: {{ref_number}}</span><span>Date: {{document_date}}</span></div>
+<h1>Undertaking &amp; Declaration</h1>
+<p>I/We, <b>{{signatory_name}}</b>, {{signatory_capacity}} of <b>{{legal_name}}</b>, having registered office at {{registered_address}}, {{city}}, {{state}} – {{pin_code}} (GSTIN {{gstin}}, IEC {{iec}}), hereby declare and undertake that:</p>
+<ol>
+<li>All information furnished to the Department of Posts regarding the contents, value, description and classification of articles booked is true, complete and accurate.</li>
+<li>No prohibited, restricted or dangerous article shall be presented for booking, and all licences / NOCs required for export shall be obtained by us.</li>
+<li>We shall be solely responsible for customs duties, taxes, penalties and other liabilities arising from incorrect declarations and shall indemnify the Department of Posts accordingly.</li>
+<li>We shall abide by all rules and orders issued by the Department from time to time.</li>
+<li>Duty-related communication may be sent to Mobile: {{mobile}} / Email: {{email}}.</li>
+</ol>
+<div class="sig"><div>Date: {{document_date}}<br>Place: {{place}}</div><div class="right"><div class="line">Signature of Authorised Signatory<br>{{signatory_name}}<br>{{signatory_designation}}</div></div></div>
+<p style="margin-top:12mm">Witness 1: {{witness1_name}}, {{witness1_address}}<br>Witness 2: {{witness2_name}}, {{witness2_address}}</p>
+</div>

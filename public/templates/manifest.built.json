@@ -1,0 +1,234 @@
+{
+ "schema": 1,
+ "forms": [
+  {
+   "code": "APP-01",
+   "name": "Customer Enrolment Application",
+   "file": "app-01-application.html",
+   "type": "html",
+   "description": "Built-in A4 application mirroring the DoP contractual customer form.",
+   "categories": [
+    {
+     "name": "BNPL / Corporate",
+     "mandatory": true,
+     "order": 1
+    },
+    {
+     "name": "Other",
+     "mandatory": true,
+     "order": 1
+    }
+   ],
+   "version": "7a2cf1242abad283"
+  },
+  {
+   "code": "UND-01",
+   "name": "General Undertaking & Declaration",
+   "file": "und-01-undertaking.html",
+   "type": "html",
+   "description": "Generic undertaking / declaration with witness lines.",
+   "categories": [
+    {
+     "name": "Direct Exporter",
+     "mandatory": false,
+     "order": 7
+    },
+    {
+     "name": "DNK Aggregator",
+     "mandatory": false,
+     "order": 7
+    },
+    {
+     "name": "Commercial Customer",
+     "mandatory": false,
+     "order": 5
+    },
+    {
+     "name": "BNPL / Corporate",
+     "mandatory": true,
+     "order": 2
+    },
+    {
+     "name": "Other",
+     "mandatory": false,
+     "order": 3
+    }
+   ],
+   "version": "378babbb99f26647"
+  },
+  {
+   "code": "KYC-01",
+   "name": "KYC & Document Checklist Cover Sheet",
+   "file": "kyc-01-cover-sheet.html",
+   "type": "html",
+   "description": "Cover sheet listing KYC documents collected.",
+   "categories": [
+    {
+     "name": "Direct Exporter",
+     "mandatory": true,
+     "order": 3
+    },
+    {
+     "name": "DNK Aggregator",
+     "mandatory": true,
+     "order": 5
+    },
+    {
+     "name": "Commercial Customer",
+     "mandatory": true,
+     "order": 3
+    },
+    {
+     "name": "BNPL / Corporate",
+     "mandatory": true,
+     "order": 3
+    },
+    {
+     "name": "Other",
+     "mandatory": true,
+     "order": 2
+    }
+   ],
+   "version": "9430f60b3abcf60c"
+  },
+  {
+   "code": "APP-02",
+   "name": "Application for Agreement – EMS / ITPS / Foreign Parcel (official)",
+   "file": "app-02-application.docx",
+   "type": "docx",
+   "description": "Official DoP application form.",
+   "categories": [
+    {
+     "name": "Direct Exporter",
+     "mandatory": true,
+     "order": 1
+    },
+    {
+     "name": "DNK Aggregator",
+     "mandatory": true,
+     "order": 1
+    },
+    {
+     "name": "Commercial Customer",
+     "mandatory": true,
+     "order": 1
+    }
+   ],
+   "version": "31f06470ce7d3354"
+  },
+  {
+   "code": "AGR-01",
+   "name": "Agreement – International EMS & ITPS (Non-BNPL, official)",
+   "file": "agr-01-ems-itps.docx",
+   "type": "docx",
+   "description": "Official 2-year agreement, advance deposit.",
+   "categories": [
+    {
+     "name": "Direct Exporter",
+     "mandatory": true,
+     "order": 2
+    },
+    {
+     "name": "DNK Aggregator",
+     "mandatory": true,
+     "order": 2
+    },
+    {
+     "name": "Commercial Customer",
+     "mandatory": true,
+     "order": 2
+    },
+    {
+     "name": "BNPL / Corporate",
+     "mandatory": false,
+     "order": 4
+    }
+   ],
+   "version": "e6a019cc929fb84d"
+  },
+  {
+   "code": "AGR-02",
+   "name": "Agreement – Foreign Parcel / Air Parcel (official)",
+   "file": "agr-02-foreign-parcel.docx",
+   "type": "docx",
+   "description": "Official 2-year agreement for foreign parcels.",
+   "categories": [
+    {
+     "name": "Direct Exporter",
+     "mandatory": false,
+     "order": 4
+    },
+    {
+     "name": "Commercial Customer",
+     "mandatory": false,
+     "order": 4
+    }
+   ],
+   "version": "30d1773fe5aa2c1c"
+  },
+  {
+   "code": "DDP-01",
+   "name": "Addendum – Delivery Duty Paid Service for Bulk Customer",
+   "file": "ddp-01-addendum.docx",
+   "type": "docx",
+   "description": "DDP / PDDP addendum, includes Annexure-A.",
+   "categories": [
+    {
+     "name": "DNK Aggregator",
+     "mandatory": true,
+     "order": 3
+    }
+   ],
+   "version": "a41cda9d4890d0aa"
+  },
+  {
+   "code": "ANX-01",
+   "name": "Annexure-A – Standard Customer Customs Authorisation (PDDP)",
+   "file": "anx-01-annexure-a.docx",
+   "type": "docx",
+   "description": "Standalone customs authorisation incl. IOSS.",
+   "categories": [
+    {
+     "name": "Direct Exporter",
+     "mandatory": false,
+     "order": 5
+    },
+    {
+     "name": "DNK Aggregator",
+     "mandatory": true,
+     "order": 4
+    }
+   ],
+   "version": "6a55d320c625a7b6"
+  },
+  {
+   "code": "UND-02",
+   "name": "Undertaking-cum-Indemnity – U.S. Bound Shipments (Contractual)",
+   "file": "und-02-usa-undertaking.docx",
+   "type": "docx",
+   "description": "USA CBP / HTSUS undertaking for contractual customers.",
+   "categories": [
+    {
+     "name": "Direct Exporter",
+     "mandatory": false,
+     "order": 6
+    },
+    {
+     "name": "DNK Aggregator",
+     "mandatory": false,
+     "order": 6
+    }
+   ],
+   "version": "ca184d75466d826c"
+  },
+  {
+   "code": "DDP-02",
+   "name": "Annexure-A – DDP Undertaking for U.S. (Individual Sender)",
+   "file": "ddp-02-usa-declaration.docx",
+   "type": "docx",
+   "description": "Counter-form for walk-in senders; not normally needed for contractual customers.",
+   "categories": [],
+   "version": "f294aba16b8f50eb"
+  }
+ ]
+}

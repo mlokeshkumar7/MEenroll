@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+/* ── Themes ───────────────────────────────────────────────────
+   Accent colour = <html data-accent="…">, Dark mode = <html class="dark">. Both are set by src/lib/theme.ts
+   (and by a tiny script in index.html, so there is no flash of the wrong colours on start). */
+:root, :root[data-accent='post'] { --p-50: 254 242 242; --p-100: 254 226 226; --p-200: 254 202 202; --p-300: 252 165 165; --p-400: 248 113 113; --p-500: 239 68 68; --p-600: 220 38 38; --p-700: 196 22 28; --p-800: 153 27 27; --p-900: 127 29 29; }
+:root[data-accent='ocean'] { --p-50: 239 246 255; --p-100: 219 234 254; --p-200: 191 219 254; --p-300: 147 197 253; --p-400: 96 165 250; --p-500: 59 130 246; --p-600: 37 99 235; --p-700: 29 78 216; --p-800: 30 64 175; --p-900: 30 58 138; }
+:root[data-accent='forest'] { --p-50: 240 253 244; --p-100: 220 252 231; --p-200: 187 247 208; --p-300: 134 239 172; --p-400: 74 222 128; --p-500: 34 197 94; --p-600: 22 163 74; --p-700: 21 128 61; --p-800: 22 101 52; --p-900: 20 83 45; }
+:root[data-accent='violet'] { --p-50: 245 243 255; --p-100: 237 233 254; --p-200: 221 214 254; --p-300: 196 181 253; --p-400: 167 139 250; --p-500: 139 92 246; --p-600: 124 58 237; --p-700: 109 40 217; --p-800: 91 33 182; --p-900: 76 29 149; }
+:root[data-accent='saffron'] { --p-50: 255 247 237; --p-100: 255 237 213; --p-200: 254 215 170; --p-300: 253 186 116; --p-400: 251 146 60; --p-500: 249 115 22; --p-600: 234 88 12; --p-700: 194 65 12; --p-800: 154 52 18; --p-900: 124 45 18; }
+:root[data-accent='teal'] { --p-50: 240 253 250; --p-100: 204 251 241; --p-200: 153 246 228; --p-300: 94 234 212; --p-400: 45 212 191; --p-500: 20 184 166; --p-600: 13 148 136; --p-700: 15 118 110; --p-800: 17 94 89; --p-900: 19 78 74; }
+
+:root {
+  --brand-50: var(--p-50); --brand-100: var(--p-100); --brand-200: var(--p-200); --brand-300: var(--p-300); --brand-400: var(--p-400);
+  --brand-500: var(--p-500); --brand-600: var(--p-600); --brand-700: var(--p-700); --brand-800: var(--p-800); --brand-900: var(--p-900);
+  --surface: 255 255 255;
+  --ink-50: 248 250 252; --ink-100: 241 245 249; --ink-200: 226 232 240; --ink-300: 203 213 225; --ink-400: 148 163 184;
+  --ink-500: 100 116 139; --ink-600: 71 85 105; --ink-700: 51 65 85; --ink-800: 30 41 59; --ink-900: 15 23 42;
+}
+:root.dark {
+  color-scheme: dark;
+  --brand-50: var(--p-900); --brand-100: var(--p-800); --brand-200: var(--p-700); --brand-300: var(--p-600); --brand-400: var(--p-500);
+  --brand-500: var(--p-500); --brand-600: var(--p-500); --brand-700: var(--p-500); --brand-800: var(--p-600); --brand-900: var(--p-200);
+  --surface: 30 41 59;
+  --ink-50: 15 23 42; --ink-100: 51 65 85; --ink-200: 65 78 98; --ink-300: 100 116 139; --ink-400: 120 134 156;
+  --ink-500: 148 163 184; --ink-600: 163 175 192; --ink-700: 203 213 225; --ink-800: 226 232 240; --ink-900: 241 245 249;
+}
+/* status colours (amber / green / blue / red notices) become dark, tinted panels with light text */
+.dark .bg-amber-50 { background-color: rgb(251 191 36 / .12); } .dark .bg-amber-100 { background-color: rgb(251 191 36 / .22); }
+.dark .bg-green-50 { background-color: rgb(74 222 128 / .12); } .dark .bg-green-100 { background-color: rgb(74 222 128 / .22); }
+.dark .bg-blue-50 { background-color: rgb(96 165 250 / .14); } .dark .bg-blue-100 { background-color: rgb(96 165 250 / .24); }
+.dark .bg-red-50 { background-color: rgb(248 113 113 / .14); }
+.dark .text-amber-900, .dark .text-amber-800, .dark .text-amber-600 { color: #fcd34d; }
+.dark .text-green-900, .dark .text-green-800, .dark .text-green-700, .dark .text-green-600 { color: #86efac; }
+.dark .text-blue-900, .dark .text-blue-800, .dark .text-blue-700 { color: #93c5fd; }
+.dark .text-red-900, .dark .text-red-800, .dark .text-red-700 { color: #fca5a5; }
+.dark .text-brand-800 { color: rgb(var(--p-200)); }
+.dark .border-amber-200, .dark .border-amber-300 { border-color: rgb(251 191 36 / .45); }
+.dark .border-green-300 { border-color: rgb(74 222 128 / .45); }
+.dark .border-blue-200, .dark .border-blue-300 { border-color: rgb(96 165 250 / .45); }
+.dark .border-red-200, .dark .border-red-300 { border-color: rgb(248 113 113 / .45); }
+.dark .bg-ink-900 { background-color: #334155; } .dark .bg-ink-700 { background-color: #475569; } /* dark toasts / chips keep their white text */
+.dark .bg-ink-200 { background-color: #475569; }
+
+html, body, #root { min-height: 100%; }
+body { -webkit-tap-highlight-color: transparent; padding-bottom: env(safe-area-inset-bottom); }
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition active:scale-[.98] disabled:opacity-50 min-h-[44px]; }
+  .btn-primary { @apply btn bg-brand-700 text-white hover:bg-brand-800; }
+  .btn-secondary { @apply btn bg-surface text-ink-900 border border-ink-300 hover:bg-ink-100; }
+  .input { @apply w-full rounded-lg border border-ink-300 bg-surface px-3 py-2.5 text-base md:text-sm focus:outline-none focus:ring-2 focus:ring-brand-500; }
+  .label { @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-ink-500; }
+  .card { @apply rounded-xl border border-ink-200 bg-surface p-4 shadow-sm; }
+}
+
+/* ── A4 print sheet (Generate Docs / Template preview) ───────── */
+.print-overlay { position: fixed; inset: 0; z-index: 60; overflow: auto; background: #94a3b8; }
+.a4-page {
+  width: 210mm; min-height: 297mm; box-sizing: border-box; padding: 18mm 18mm 16mm;
+  margin: 12px auto; background: #fff; color: #000; box-shadow: 0 2px 12px rgba(0,0,0,.25);
+}
+.a4-page .doc { font-family: Georgia, 'Times New Roman', serif; font-size: 12pt; line-height: 1.45; }
+@media (max-width: 800px) { .a4-page { transform-origin: top left; zoom: .45; margin: 8px; } }
+@page { size: A4; margin: 0; }
+@media print {
+  html, body { background: #fff !important; }
+  body > #root { display: none !important; }
+  .no-print { display: none !important; }
+  .print-overlay { position: static !important; overflow: visible !important; background: #fff !important; }
+  .a4-page { margin: 0 !important; box-shadow: none !important; zoom: 1 !important; page-break-after: always; break-after: page; }
+  .a4-page:last-child { page-break-after: auto; break-after: auto; }
+}

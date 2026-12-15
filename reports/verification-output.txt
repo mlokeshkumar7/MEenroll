@@ -1,0 +1,37 @@
+### npm run typecheck
+> me-customer-enrolment-assistant@1.2.0 typecheck
+> tsc -b --noEmit
+
+
+### npm test
+ ✓ src/lib/formSync.test.ts (17 tests) 172ms
+ ✓ src/lib/validators.test.ts (18 tests) 6ms
+ ✓ src/db/issue.test.ts (10 tests) 59ms
+ ✓ src/db/migrate.test.ts (2 tests) 28ms
+ ✓ src/lib/checkForms.test.ts (8 tests) 60ms
+ ✓ src/lib/xlsxWriter.test.ts (7 tests) 78ms
+ ✓ src/lib/autosave.test.ts (6 tests) 27ms
+ ✓ src/lib/dashboard.test.ts (5 tests) 10ms
+ ✓ src/lib/templateCodes.test.ts (5 tests) 30ms
+ ✓ src/lib/wizardSave.test.ts (4 tests) 3ms
+ ✓ src/lib/previewGuard.test.ts (3 tests) 23ms
+ ✓ src/lib/backup.test.ts (4 tests) 78ms
+ ✓ src/lib/sanitize.test.ts (9 tests) 45ms
+ ✓ src/pages/wizardRouting.test.tsx (1 test) 38ms
+ Test Files  14 passed (14)
+      Tests  99 passed (99)
+
+### npm run check:forms
+
+✓ 10 forms checked: all files present, codes unique, every tag recognised.
+
+### npm run build
+✓ 10 forms checked: all files present, codes unique, every tag recognised.
+✓ forms manifest built: 10 forms (APP-01=7a2cf1 UND-01=378bab KYC-01=9430f6 APP-02=31f064 AGR-01=e6a019 AGR-02=30d177 DDP-01=a41cda ANX-01=6a55d3 UND-02=ca184d DDP-02=f294ab)
+✓ 1751 modules transformed.
+✓ built in 6.01s
+precache  29 entries (1086.94 KiB)
+
+ Test Files  15 passed (15)
+      Tests  106 passed (106)
+✓ 10 forms checked: all files present, codes unique, every tag recognised.
