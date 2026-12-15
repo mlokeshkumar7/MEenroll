@@ -32,7 +32,8 @@ export async function hashBytes(data: ArrayBuffer | ArrayBufferView | string): P
   bytes.set(raw);
 
   const digest = await crypto.subtle.digest('SHA-256', bytes);
-  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
+  const hex = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
+  return hex.slice(0, 16);
 }
 
 export function parseManifest(raw: unknown): Manifest {
